@@ -1,0 +1,197 @@
+.favorites-container {
+    padding: 40px 20px;
+    max-width: 1600px;
+    margin: 0 auto;
+    background: #000;
+    min-height: 100vh;
+}
+
+.favorites-title {
+    font-family: 'Space Grotesk', sans-serif;
+    text-align: center;
+    font-size: 4rem;
+    font-weight: 900;
+    margin-bottom: 80px;
+    text-transform: uppercase;
+    line-height: 0.9;
+    color: var(--accent);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.favorites-title span {
+    font-size: 1.2rem;
+    color: white;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.1em;
+    margin-bottom: 10px;
+    background: #222;
+    padding: 5px 15px;
+    border-radius: 20px;
+}
+
+.favorites-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    justify-content: center;
+    padding: 20px;
+}
+
+.fav-card {
+    position: relative;
+    cursor: pointer;
+    width: 300px;
+    flex-shrink: 0;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.fav-card:hover {
+    transform: scale(1.05) rotate(-1deg);
+    z-index: 100;
+}
+/* Ensure badge doesn't bleed out of view excessively or obscure header */
+
+.plaque {
+    background: #111;
+    border-radius: 0;
+    overflow: visible; /* Ensure number isn't clipped */
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    aspect-ratio: 9/16; /* Taller format for reels/tiktok style */
+}
+
+/* Rank Styling - "Wrapped" Style */
+.rank-badge {
+    position: absolute;
+    top: -30px;
+    left: -10px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 8rem;
+    font-weight: 900;
+    z-index: 20;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 2px var(--accent);
+    pointer-events: none;
+    font-style: italic;
+    text-shadow: 4px 4px 0 #000;
+}
+
+/* Top 3 Special Styles */
+.rank-gold .rank-badge { 
+    color: var(--accent); 
+    -webkit-text-stroke: 0;
+    text-shadow: 5px 5px 0 #000;
+    transform: scale(1.2) translateX(10px);
+}
+.rank-silver .rank-badge { color: #ccc; -webkit-text-stroke: 0; text-shadow: 5px 5px 0 #000; }
+.rank-bronze .rank-badge { color: #cd7f32; -webkit-text-stroke: 0; text-shadow: 5px 5px 0 #000; }
+
+.plaque-media {
+    width: 100%;
+    height: 100%;
+    background: #222;
+    position: relative;
+    border: 4px solid #000;
+    overflow: hidden;
+}
+
+.plaque-media video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(0.2) contrast(1.1);
+    transition: filter 0.3s;
+}
+
+.fav-card:hover .plaque-media video { 
+    filter: grayscale(0) contrast(1);
+}
+
+/* Duotone Overlays for Wrapped Vibe */
+.rank-gold .plaque-media::before { content:''; position: absolute; inset: 0; background: linear-gradient(45deg, rgba(235, 255, 0, 0.2), transparent); pointer-events: none; z-index: 2; }
+.rank-silver .plaque-media::before { content:''; position: absolute; inset: 0; background: linear-gradient(45deg, rgba(255, 255, 255, 0.1), transparent); pointer-events: none; z-index: 2; }
+
+/* Overlay gradient for text readability */
+.plaque-media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, #000 10%, transparent 60%);
+    pointer-events: none;
+    z-index: 3;
+}
+
+.plaque-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 24px;
+    z-index: 10;
+}
+
+.plaque-info h3 {
+    margin: 0 0 10px;
+    font-size: 1.6rem;
+    font-weight: 800;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: white;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+    letter-spacing: -0.02em;
+}
+
+.plaque-stats {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    color: #ccc;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+}
+
+.heat-score {
+    color: var(--accent);
+    background: rgba(235, 255, 0, 0.1);
+    padding: 4px 10px;
+    border-radius: 4px;
+    border: 1px solid rgba(235, 255, 0, 0.3);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Special decoration for #1 */
+.rank-gold .plaque {
+    border: 2px solid var(--accent);
+    box-shadow: 0 0 50px rgba(235, 255, 0, 0.15);
+}
+
+.empty-favs {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 100px;
+    color: #666;
+    font-family: var(--font-mono);
+    border: 1px dashed #333;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.02);
+}
+
+@media (max-width: 600px) {
+    .favorites-grid { grid-template-columns: 1fr; gap: 40px; padding: 0 10px; }
+    .fav-card { width: 100%; max-width: 100%; margin: 0 auto; transform: none !important; }
+    .fav-card:hover { transform: none !important; }
+    .plaque { width: 100%; aspect-ratio: auto; }
+    .plaque-media { width: 100%; height: auto; aspect-ratio: 9/16; }
+    .favorites-title { font-size: 2rem; margin-bottom: 40px; padding: 0 20px; }
+    .rank-badge { font-size: 5rem; top: -20px; left: -5px; }
+    .plaque-info h3 { font-size: 1.2rem; }
+}

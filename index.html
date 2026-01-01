@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meme Stash</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;600&family=Permanent+Marker&display=swap" rel="stylesheet">
+    
+    <!-- React & Babel -->
+    <script src="https://cdn.jsdelivr.net/npm/react@18/umd/react.development.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@babel/standalone/babel.min.js"></script>
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="root"></div>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js"></script>
+
+    <!-- Global Scripts (Order Matters) -->
+    <script type="text/babel" src="utils.js"></script>
+    <script type="text/babel" src="hooks.js"></script>
+    
+    <!-- Components -->
+    <script type="text/babel" src="components/CustomAlert.js"></script>
+    <script type="text/babel" src="components/ClickParticles.js"></script>
+    <script type="text/babel" src="components/FullscreenEnforcer.js"></script>
+    <script type="text/babel" src="components/CustomVideoPlayer.js"></script>
+    <script type="text/babel" src="components/ReactionBar.js"></script>
+    <script type="text/babel" src="components/CommentText.js"></script>
+    <script type="text/babel" src="components/CommentReaction.js"></script>
+    <script type="text/babel" src="components/CommentItem.js"></script>
+    <script type="text/babel" src="components/CommentSection.js"></script>
+    <script type="text/babel" src="components/MemeCard.js"></script>
+    <script type="text/babel" src="components/UploadModal.js"></script>
+    <script type="text/babel" src="components/StandaloneViewer.js"></script>
+    <script type="text/babel" src="components/Lightbox.js"></script>
+    <script type="text/babel" src="components/ReelReactionButton.js"></script>
+    <script type="text/babel" src="components/ReelsView.js"></script>
+    <script type="text/babel" src="components/ReelItem.js"></script>
+    <script type="text/babel" src="components/CommunityFavorites.js"></script>
+    <script type="text/babel" src="components/Notifications.js"></script>
+    <script type="text/babel" src="components/AdminDashboard.js"></script>
+    <script type="text/babel" src="components/BanScreen.js"></script>
+    <script type="text/babel" src="components/WarningScreen.js"></script>
+    <script type="text/babel" src="components/SetupWizard.js"></script>
+    
+    <!-- Main App -->
+    <script type="text/babel" src="App.js"></script>
+    <script type="text/babel" src="main.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
